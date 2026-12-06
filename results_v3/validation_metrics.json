@@ -1,0 +1,79 @@
+{
+  "stage": "validation",
+  "public_v2": 0.63088,
+  "dev_queries": 620,
+  "holdout_queries": 850,
+  "selected": "lexical 50% + minilm 50% [zscore]",
+  "variants": {
+    "CatBoost v2": {
+      "weights": {
+        "lexical": 1.0
+      },
+      "normalization": "zscore",
+      "dev": 0.628568996328468,
+      "holdout": 0.63248622255967
+    },
+    "lexical 75% + minilm 25% [zscore]": {
+      "weights": {
+        "lexical": 0.75,
+        "minilm": 0.25
+      },
+      "normalization": "zscore",
+      "dev": 0.6376123823794506,
+      "holdout": 0.6419414963798165
+    },
+    "lexical 75% + minilm 25% [rank]": {
+      "weights": {
+        "lexical": 0.75,
+        "minilm": 0.25
+      },
+      "normalization": "rank",
+      "dev": 0.639600284054435,
+      "holdout": 0.6390253748455368
+    },
+    "lexical 50% + minilm 50% [zscore]": {
+      "weights": {
+        "lexical": 0.5,
+        "minilm": 0.5
+      },
+      "normalization": "zscore",
+      "dev": 0.6480032790580268,
+      "holdout": 0.6461707857651665
+    },
+    "lexical 50% + minilm 50% [rank]": {
+      "weights": {
+        "lexical": 0.5,
+        "minilm": 0.5
+      },
+      "normalization": "rank",
+      "dev": 0.6454371153786436,
+      "holdout": 0.6428995492960913
+    },
+    "lexical 25% + minilm 75% [zscore]": {
+      "weights": {
+        "lexical": 0.25,
+        "minilm": 0.75
+      },
+      "normalization": "zscore",
+      "dev": 0.6463031507048579,
+      "holdout": 0.6431173403423577
+    },
+    "lexical 25% + minilm 75% [rank]": {
+      "weights": {
+        "lexical": 0.25,
+        "minilm": 0.75
+      },
+      "normalization": "rank",
+      "dev": 0.6457635405691846,
+      "holdout": 0.6408964651524136
+    },
+    "minilm 100% [zscore]": {
+      "weights": {
+        "minilm": 1.0
+      },
+      "normalization": "zscore",
+      "dev": 0.6357667041810723,
+      "holdout": 0.6334777694213491
+    }
+  }
+}

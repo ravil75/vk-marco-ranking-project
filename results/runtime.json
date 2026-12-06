@@ -1,0 +1,7 @@
+{
+  "cold_inference_seconds": 67.39,
+  "peak_child_rss_mib": 151.5,
+  "rows_verified": 63546,
+  "sha256": "40383fa35abcb2d85e2062528ed63c4a5bb200b767e5ccf1ff9efced2faf3e5c",
+  "matches_training_submission_byte_for_byte": true
+}

@@ -1,0 +1,7 @@
+{
+  "rows_verified": 63546,
+  "sha256": "2f5c0ac5a82cb6f3fa7666c491e17a0acf2a3dbf05c312f80d382d420e66e47a",
+  "v2_preserved": true,
+  "reproduced_from_cached_minilm_scores": true,
+  "queries_with_changed_top10_order": 2000
+}

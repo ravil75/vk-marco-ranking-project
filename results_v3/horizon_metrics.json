@@ -1,0 +1,86 @@
+{
+  "selection": "weight=0.5, agreement\u2264None",
+  "options": {
+    "weight=0.0, agreement\u2264None": {
+      "beta": 0.0,
+      "gate": null,
+      "dev": 0.653984835055715,
+      "holdout": 0.6421429722936414
+    },
+    "weight=0.25, agreement\u2264None": {
+      "beta": 0.25,
+      "gate": null,
+      "dev": 0.6581745009977397,
+      "holdout": 0.6451706038913253
+    },
+    "weight=0.25, agreement\u22646": {
+      "beta": 0.25,
+      "gate": 6,
+      "dev": 0.6561001981507315,
+      "holdout": 0.643611735529379
+    },
+    "weight=0.25, agreement\u22644": {
+      "beta": 0.25,
+      "gate": 4,
+      "dev": 0.6544820694319455,
+      "holdout": 0.6446549450417235
+    },
+    "weight=0.5, agreement\u2264None": {
+      "beta": 0.5,
+      "gate": null,
+      "dev": 0.6627035373298953,
+      "holdout": 0.6482948133163141
+    },
+    "weight=0.5, agreement\u22646": {
+      "beta": 0.5,
+      "gate": 6,
+      "dev": 0.6571200633046085,
+      "holdout": 0.6429620696861263
+    },
+    "weight=0.5, agreement\u22644": {
+      "beta": 0.5,
+      "gate": 4,
+      "dev": 0.6558876674752903,
+      "holdout": 0.6437365317766525
+    },
+    "weight=0.75, agreement\u2264None": {
+      "beta": 0.75,
+      "gate": null,
+      "dev": 0.6519634501278259,
+      "holdout": 0.6447358021145717
+    },
+    "weight=0.75, agreement\u22646": {
+      "beta": 0.75,
+      "gate": 6,
+      "dev": 0.6477315027005642,
+      "holdout": 0.6388462177044736
+    },
+    "weight=0.75, agreement\u22644": {
+      "beta": 0.75,
+      "gate": 4,
+      "dev": 0.6513709635896399,
+      "holdout": 0.640428570487542
+    },
+    "weight=1.0, agreement\u2264None": {
+      "beta": 1.0,
+      "gate": null,
+      "dev": 0.6488660771527867,
+      "holdout": 0.6399380320841512
+    },
+    "weight=1.0, agreement\u22646": {
+      "beta": 1.0,
+      "gate": 6,
+      "dev": 0.6465812327814819,
+      "holdout": 0.6352442705203171
+    },
+    "weight=1.0, agreement\u22644": {
+      "beta": 1.0,
+      "gate": 4,
+      "dev": 0.6511813068764438,
+      "holdout": 0.6420298363680689
+    }
+  },
+  "dev_queries": 120,
+  "holdout_queries": 150,
+  "depth": 12
+}

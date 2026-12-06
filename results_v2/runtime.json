@@ -1,0 +1,6 @@
+{
+  "rows_verified": 63546,
+  "preserved_original_sha256": "40383fa35abcb2d85e2062528ed63c4a5bb200b767e5ccf1ff9efced2faf3e5c",
+  "new_submission_sha256": "99f80ffd26f3362a04ee93507b21fff4907ca7b4ed81c732d8c06885d6b92017",
+  "matches_independent_inference_byte_for_byte": true
+}

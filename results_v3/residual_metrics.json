@@ -1,0 +1,18 @@
+{
+  "selected_rounds": 0,
+  "selected_scale": 0.0,
+  "oof_development": {
+    "rounds=0, scale=0.0": 0.6443969287344135,
+    "rounds=25, scale=0.35": 0.6436124248140411,
+    "rounds=25, scale=0.7": 0.6411358460489716,
+    "rounds=25, scale=1.0": 0.6423715514405501,
+    "rounds=55, scale=0.35": 0.6423746243032319,
+    "rounds=55, scale=0.7": 0.6400130661999343,
+    "rounds=55, scale=1.0": 0.6430475149026584,
+    "rounds=100, scale=0.35": 0.6413423689045185,
+    "rounds=100, scale=0.7": 0.6386915731043384,
+    "rounds=100, scale=1.0": 0.6370697274538833
+  },
+  "holdout_prior": 0.6452479144474493,
+  "holdout_calibrated": 0.6452479144474493
+}

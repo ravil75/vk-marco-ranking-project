@@ -1,0 +1,245 @@
+{
+  "selected": "catboost_host",
+  "members": [
+    "catboost_host"
+  ],
+  "variants": {
+    "catboost_original": {
+      "development": [
+        0.613397255409442,
+        0.6145511665260982
+      ],
+      "development_mean": 0.6139742109677702,
+      "holdout_mean": 0.6052856695026319,
+      "rounds": [
+        111,
+        106
+      ],
+      "fit_seconds": 32.55
+    },
+    "lightgbm_original": {
+      "development": [
+        0.6141711991931392,
+        0.6130645498822527
+      ],
+      "development_mean": 0.6136178745376959,
+      "holdout_mean": 0.6077921279969025,
+      "rounds": [
+        183,
+        116
+      ],
+      "fit_seconds": 7.01
+    },
+    "lightgbm_passage": {
+      "development": [
+        0.6255378670929257,
+        0.6272012800713903
+      ],
+      "development_mean": 0.626369573582158,
+      "holdout_mean": 0.6230042326806584,
+      "rounds": [
+        318,
+        217
+      ],
+      "fit_seconds": 14.53
+    },
+    "lambdarank_passage": {
+      "development": [
+        0.623287790304607,
+        0.6249699792955985
+      ],
+      "development_mean": 0.6241288848001028,
+      "holdout_mean": 0.6220382887903915,
+      "rounds": [
+        207,
+        263
+      ],
+      "fit_seconds": 14.24
+    },
+    "catboost_passage": {
+      "development": [
+        0.6243952778274623,
+        0.6297479812329467
+      ],
+      "development_mean": 0.6270716295302046,
+      "holdout_mean": 0.6230705056550498,
+      "rounds": [
+        491,
+        367
+      ],
+      "fit_seconds": 100.46
+    },
+    "catboost_host": {
+      "development": [
+        0.628827910849567,
+        0.6339609789824889
+      ],
+      "development_mean": 0.631394444916028,
+      "holdout_mean": 0.6301177582440368,
+      "rounds": [
+        487,
+        453
+      ],
+      "fit_seconds": 164.05
+    },
+    "mlp_passage": {
+      "development": [
+        0.6169327039490283,
+        0.6231738828615074
+      ],
+      "development_mean": 0.6200532934052678,
+      "holdout_mean": 0.618861038976192,
+      "rounds": [
+        7,
+        4
+      ],
+      "fit_seconds": 2.83
+    },
+    "catboost_host + lightgbm_passage": {
+      "development": [
+        0.6289851084348372,
+        0.6336719269117628
+      ],
+      "development_mean": 0.6313285176733,
+      "holdout_mean": 0.6305435348898056
+    },
+    "catboost_host + lambdarank_passage": {
+      "development": [
+        0.6278386009145115,
+        0.6335408688523165
+      ],
+      "development_mean": 0.630689734883414,
+      "holdout_mean": 0.6302769201215597
+    },
+    "catboost_host + mlp_passage": {
+      "development": [
+        0.6275737741730717,
+        0.63212384360426
+      ],
+      "development_mean": 0.6298488088886658,
+      "holdout_mean": 0.6293284199952109
+    },
+    "catboost_passage + lightgbm_passage": {
+      "development": [
+        0.6253346277913918,
+        0.6285724762950803
+      ],
+      "development_mean": 0.6269535520432361,
+      "holdout_mean": 0.6239784281647804
+    },
+    "catboost_passage + lambdarank_passage": {
+      "development": [
+        0.6249167167196445,
+        0.6259064505718631
+      ],
+      "development_mean": 0.6254115836457539,
+      "holdout_mean": 0.6234846318969683
+    },
+    "catboost_passage + mlp_passage": {
+      "development": [
+        0.6244263240371299,
+        0.6264467918526276
+      ],
+      "development_mean": 0.6254365579448788,
+      "holdout_mean": 0.6239192296634697
+    },
+    "lightgbm_passage + mlp_passage": {
+      "development": [
+        0.6223092209822636,
+        0.625681768645308
+      ],
+      "development_mean": 0.6239954948137858,
+      "holdout_mean": 0.6241672339565403
+    },
+    "lambdarank_passage + mlp_passage": {
+      "development": [
+        0.6211595201646026,
+        0.6257069048752351
+      ],
+      "development_mean": 0.6234332125199189,
+      "holdout_mean": 0.6226737612592251
+    },
+    "catboost_host + catboost_passage + lightgbm_passage": {
+      "development": [
+        0.6279903146893226,
+        0.6336800048504883
+      ],
+      "development_mean": 0.6308351597699055,
+      "holdout_mean": 0.628559519682456
+    },
+    "catboost_host + catboost_passage + lambdarank_passage": {
+      "development": [
+        0.6280374544272266,
+        0.6317690133469721
+      ],
+      "development_mean": 0.6299032338870993,
+      "holdout_mean": 0.628143157928972
+    },
+    "catboost_host + catboost_passage + mlp_passage": {
+      "development": [
+        0.6285268247537654,
+        0.6319950554059226
+      ],
+      "development_mean": 0.630260940079844,
+      "holdout_mean": 0.6291905368491346
+    },
+    "catboost_host + lightgbm_passage + lambdarank_passage": {
+      "development": [
+        0.6282405606973586,
+        0.6326013184958338
+      ],
+      "development_mean": 0.6304209395965962,
+      "holdout_mean": 0.6290944197664252
+    },
+    "catboost_host + lightgbm_passage + mlp_passage": {
+      "development": [
+        0.6272754806371958,
+        0.631005205286824
+      ],
+      "development_mean": 0.6291403429620099,
+      "holdout_mean": 0.6293205396151687
+    },
+    "catboost_host + lambdarank_passage + mlp_passage": {
+      "development": [
+        0.6252665027618413,
+        0.6309692747255136
+      ],
+      "development_mean": 0.6281178887436774,
+      "holdout_mean": 0.6289211412849491
+    },
+    "catboost_passage + lightgbm_passage + lambdarank_passage": {
+      "development": [
+        0.6256184630909087,
+        0.6276548835384321
+      ],
+      "development_mean": 0.6266366733146704,
+      "holdout_mean": 0.6240041232060801
+    },
+    "catboost_passage + lightgbm_passage + mlp_passage": {
+      "development": [
+        0.624681982275561,
+        0.6281520209074609
+      ],
+      "development_mean": 0.6264170015915109,
+      "holdout_mean": 0.6244916229323081
+    },
+    "catboost_passage + lambdarank_passage + mlp_passage": {
+      "development": [
+        0.6240718459599316,
+        0.6269477027730729
+      ],
+      "development_mean": 0.6255097743665022,
+      "holdout_mean": 0.6247451173158305
+    },
+    "lightgbm_passage + lambdarank_passage + mlp_passage": {
+      "development": [
+        0.6239242301779694,
+        0.6257348664521901
+      ],
+      "development_mean": 0.6248295483150798,
+      "holdout_mean": 0.6245365554625496
+    }
+  },
+  "holdout_queries": 2181,
+  "development_folds": 2
+}
