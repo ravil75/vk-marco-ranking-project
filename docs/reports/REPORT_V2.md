@@ -34,7 +34,7 @@
 | CatBoost с доменом + LambdaRank | 0,6278 | 0,6335 | 0,6307 | 0,6303 |
 | CatBoost с доменом + LightGBM + LambdaRank | 0,6282 | 0,6326 | 0,6304 | 0,6291 |
 
-![Сравнение моделей на holdout](results_v2/holdout_comparison.png)
+![Сравнение моделей на holdout](../../results/v2/holdout_comparison.png)
 
 - При одинаковом алгоритме `rank_xendcg` новые признаки дали +0,0152 на holdout. Это сравнение отделяет эффект признаков от перехода на LightGBM.
 - Категориальный домен в CatBoost изменил holdout на +0,0070 относительно CatBoost с теми же числовыми признаками.

@@ -8,12 +8,12 @@ from pathlib import Path
 from catboost import CatBoostRanker
 import numpy as np
 
-from baseline_solution import load_data, ndcg_per_query, write_submission
-from semantic_fusion import fusion_scores, validated_scores
-from semantic_solution import experiment_rows, make_catalog, sample_queries, score_rows
-from solution import make_features, standardized
+from .baseline_solution import load_data, ndcg_per_query, write_submission
+from .semantic_fusion import fusion_scores, validated_scores
+from .semantic_solution import experiment_rows, make_catalog, sample_queries, score_rows
+from .solution import make_features, standardized
 
-ROOT = Path(__file__).parent
+from .paths import ROOT, MODELS_DIR, RESULTS_DIR, CONFIGS_DIR
 DEPTH = 12
 FAST_DEPTH = 16
 
@@ -150,10 +150,10 @@ def main():
     parser.add_argument("--fast-minilm", action="store_true", help="Apply MiniLM only to the 16 leading CatBoost candidates")
     parser.add_argument("--minilm-weight", type=float, default=.75, help="MiniLM weight in the fast shortlist reranker")
     parser.add_argument("--threads", type=int, default=5)
-    parser.add_argument("--base-config", type=Path, default=ROOT / "semantic_config.json")
-    parser.add_argument("--lexical-model", type=Path, default=ROOT / "models_v2" / "catboost_host.cbm")
+    parser.add_argument("--base-config", type=Path, default=CONFIGS_DIR / "semantic_config.json")
+    parser.add_argument("--lexical-model", type=Path, default=MODELS_DIR / "v2" / "catboost_host.cbm")
     parser.add_argument("--cache-dir", type=Path, default=ROOT / ".cache")
-    parser.add_argument("--results-dir", type=Path, default=ROOT / "results_v3")
+    parser.add_argument("--results-dir", type=Path, default=RESULTS_DIR / "v3")
     parser.add_argument("--submission-file", type=Path, default=ROOT / "submission_v3_horizon.csv")
     args = parser.parse_args()
     if not 0 <= args.minilm_weight <= 1:

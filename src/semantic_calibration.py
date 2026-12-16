@@ -10,12 +10,12 @@ from lightgbm import Dataset, Booster, train as lgb_train
 import numpy as np
 import pandas as pd
 
-from baseline_solution import load_data, ndcg_per_query, write_submission
-from semantic_fusion import fusion_scores, validated_scores
-from semantic_solution import experiment_rows, make_catalog, score_rows
-from solution import make_features, standardized
+from .baseline_solution import load_data, ndcg_per_query, write_submission
+from .semantic_fusion import fusion_scores, validated_scores
+from .semantic_solution import experiment_rows, make_catalog, score_rows
+from .solution import make_features, standardized
 
-ROOT = Path(__file__).parent
+from .paths import ROOT, MODELS_DIR, RESULTS_DIR, CONFIGS_DIR
 
 
 def inputs(pairs, features, scores):
@@ -109,7 +109,7 @@ def predict_residual(args):
     dataset = load_data(args.data_dir, include_train=False)
     features, cols = make_features(dataset, args.data_dir, args.cache_dir)
     lexical = CatBoostRanker()
-    lexical.load_model(str(ROOT / "models_v2" / "catboost_host.cbm"))
+    lexical.load_model(str(MODELS_DIR / "v2" / "catboost_host.cbm"))
     scores = {"lexical": lexical.predict(features[lexical.feature_names_], thread_count=args.threads)}
     catalog = make_catalog(dataset, args.data_dir, args.cache_dir)
     scores["minilm"] = score_rows(
@@ -128,9 +128,9 @@ def main():
     parser.add_argument("data_dir", type=Path)
     parser.add_argument("--predict", action="store_true")
     parser.add_argument("--threads", type=int, default=3)
-    parser.add_argument("--base-config", type=Path, default=ROOT / "semantic_config.json")
-    parser.add_argument("--config", type=Path, default=ROOT / "results_v3" / "residual_metrics.json")
-    parser.add_argument("--model-file", type=Path, default=ROOT / "models_v3" / "residual_lgb.txt")
+    parser.add_argument("--base-config", type=Path, default=CONFIGS_DIR / "semantic_config.json")
+    parser.add_argument("--config", type=Path, default=RESULTS_DIR / "v3" / "residual_metrics.json")
+    parser.add_argument("--model-file", type=Path, default=MODELS_DIR / "v3" / "residual_lgb.txt")
     parser.add_argument("--cache-dir", type=Path, default=ROOT / ".cache")
     parser.add_argument("--submission-file", type=Path, default=ROOT / "submission_v3_calibrated.csv")
     args = parser.parse_args()

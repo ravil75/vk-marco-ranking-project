@@ -15,7 +15,8 @@ from catboost import CatBoostRanker, Pool
 import numpy as np
 import pandas as pd
 
-from neural_ranker import ListwiseMLP, fit_neural
+from .neural_ranker import ListwiseMLP, fit_neural
+from .paths import ROOT, CPP_DIR, MODELS_DIR, RESULTS_DIR
 
 SEED = 42
 KEY_COLUMNS = ["query_id", "doc_id"]
@@ -108,7 +109,7 @@ def write_requests(dataset, manifest):
 
 
 def extract_features(dataset, data_dir, cache_dir):
-    source = Path(__file__).with_name("lexical_features.cpp")
+    source = CPP_DIR / "lexical_features.cpp"
     corpus = data_dir / CORPUS_NAME
     cache_dir.mkdir(parents=True, exist_ok=True)
     target = cache_dir / f"features_{feature_cache_key(dataset, corpus, source)}.npy"
@@ -351,10 +352,10 @@ def main():
     parser.add_argument("--train", action="store_true", help="Evaluate variants and retrain the best on all judgments")
     parser.add_argument("--baseline", action="store_true", help="Write predictions from the HW2 BM25F formula")
     parser.add_argument("--features-only", action="store_true", help="Populate the training feature cache")
-    parser.add_argument("--model-file", type=Path, default=Path(__file__).with_name("model.cbm"))
+    parser.add_argument("--model-file", type=Path, default=MODELS_DIR / "v1" / "model.cbm")
     parser.add_argument("--submission-file", "--submission_file", type=Path, default=Path("submission.csv"))
-    parser.add_argument("--cache-dir", type=Path, default=Path(__file__).parent / ".cache")
-    parser.add_argument("--results-dir", type=Path, default=Path(__file__).parent / "results")
+    parser.add_argument("--cache-dir", type=Path, default=ROOT / ".cache")
+    parser.add_argument("--results-dir", type=Path, default=RESULTS_DIR / "v1")
     parser.add_argument("--threads", type=int, default=6)
     parser.add_argument("--iterations", type=int, default=650)
     parser.add_argument("--epochs", type=int, default=30)

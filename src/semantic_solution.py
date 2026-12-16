@@ -12,10 +12,10 @@ from time import perf_counter
 import numpy as np
 import pandas as pd
 
-from baseline_solution import CORPUS_NAME, feature_cache_key, load_data, write_requests
-from solution import development_folds
+from .baseline_solution import CORPUS_NAME, feature_cache_key, load_data, write_requests
+from .solution import development_folds
 
-ROOT = Path(__file__).parent
+from .paths import ROOT, CPP_DIR
 MODEL_FILES = {"minilm": "model_qint8_arm64.onnx", "horizon": "model_quantized.onnx"}
 MODEL_CHECKSUMS = {
     "minilm": "1825907d6c1a9001ff78124780bbde20a614a8c3df3b63409cf3c72c6fe5c8b4",
@@ -36,7 +36,7 @@ def file_digest(path):
 
 
 def catalog_path(dataset, data_dir, cache_dir):
-    source = ROOT / "semantic_texts.cpp"
+    source = CPP_DIR / "semantic_texts.cpp"
     fingerprint = feature_cache_key(dataset, data_dir / CORPUS_NAME, source)
     return cache_dir / f"semantic_catalog_{fingerprint}.tsv"
 
@@ -46,7 +46,7 @@ def make_catalog(dataset, data_dir, cache_dir):
     target = catalog_path(dataset, data_dir, cache_dir)
     if target.is_file():
         return target
-    source = ROOT / "semantic_texts.cpp"
+    source = CPP_DIR / "semantic_texts.cpp"
     with TemporaryDirectory(dir=cache_dir) as work_dir:
         work = Path(work_dir)
         program, manifest, output = (work / name for name in ("extract", "requests", "catalog.tsv"))

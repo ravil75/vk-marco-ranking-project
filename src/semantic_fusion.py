@@ -10,11 +10,11 @@ from catboost import CatBoostRanker
 import numpy as np
 import pandas as pd
 
-from baseline_solution import load_data, ndcg_per_query, write_submission
-from semantic_solution import experiment_rows, make_catalog, score_rows
-from solution import make_features, standardized
+from .baseline_solution import load_data, ndcg_per_query, write_submission
+from .semantic_solution import experiment_rows, make_catalog, score_rows
+from .solution import make_features, standardized
 
-ROOT = Path(__file__).parent
+from .paths import ROOT, MODELS_DIR, RESULTS_DIR, CONFIGS_DIR
 
 
 def rank_scale(pairs, scores):
@@ -136,9 +136,9 @@ def main():
     parser.add_argument("--models", nargs="+", choices=("minilm", "horizon"), default=["minilm", "horizon"])
     parser.add_argument("--stage", choices=("pilot", "validation", "full"), default="pilot")
     parser.add_argument("--cache-dir", type=Path, default=ROOT / ".cache")
-    parser.add_argument("--results-dir", type=Path, default=ROOT / "results_v3")
-    parser.add_argument("--config", type=Path, default=ROOT / "semantic_config.json")
-    parser.add_argument("--lexical-model", type=Path, default=ROOT / "models_v2" / "catboost_host.cbm")
+    parser.add_argument("--results-dir", type=Path, default=RESULTS_DIR / "v3")
+    parser.add_argument("--config", type=Path, default=CONFIGS_DIR / "semantic_config.json")
+    parser.add_argument("--lexical-model", type=Path, default=MODELS_DIR / "v2" / "catboost_host.cbm")
     parser.add_argument("--submission-file", "--submission_file", type=Path, default=ROOT / "submission_v3.csv")
     parser.add_argument("--predict", action="store_true")
     parser.add_argument("--emit-config", action="store_true")
